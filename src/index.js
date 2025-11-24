@@ -1,16 +1,20 @@
 import "./style.css";
 
-const dropBtn = document.querySelector("button");
+const dropBtn = document.querySelector("#drop-btn");
 const dropCont = document.querySelector("ol");
 
 document.addEventListener("click", (e) => {
-    const witihinBoundaries = e.composedPath().includes(dropBtn);
-    if (witihinBoundaries) {
+    const withinBtn = e.composedPath().includes(dropBtn);
+    const withinDropMenu = e.composedPath().includes(dropCont);
+    
+
+    if (withinBtn) {
         dropCont.classList.toggle("invisible");
         dropCont.classList.toggle("visible");
+        return; //need to return this to make sure only one branch is fired at a time
     }
 
-    if (!witihinBoundaries) {
+    if (!withinDropMenu) {
         dropCont.classList.remove("visible");
         dropCont.classList.add("invisible");
     }
