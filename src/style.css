@@ -1,0 +1,16 @@
+button {
+    color: red;
+}
+
+ol {
+    text-decoration: none;
+    list-style-type: none;
+}
+
+.visible {
+    visibility: visible;
+}
+
+.invisible {
+    visibility: hidden;
+}
